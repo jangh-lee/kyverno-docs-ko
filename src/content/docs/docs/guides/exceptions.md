@@ -539,7 +539,7 @@ spec:
 
 ### 보상 통제
 
-기본적으로 일치한 `PolicyException`은 무조건 적용된다. 참조한 정책에서 리소스를 완전히 면제하거나, 위의 [이미지 기반](#이미지-기반-예외) 예외와 [값 기반](#값-기반-예외) 예외처럼 `allowedImages`와 `allowedValues`를 정책 평가에 제공한다. 추적되는 보안 티켓이나 더 엄격한 네트워크 설정처럼 다른 안전장치가 갖춰진 경우에만 예외를 허용해야 한다면, 그 안전장치를 `spec.validations` 아래에 나열한다. 이 **보상 통제(compensating controls)**는 `ValidatingPolicy` 검증과 같은 스키마(`expression`, `message`, `messageExpression`)를 쓰는 CEL 검증이다. 예외가 허용되려면 매칭된 리소스가 이 검증을 모두 충족해야 한다.
+기본적으로 일치한 `PolicyException`은 무조건 적용된다. 참조한 정책에서 리소스를 완전히 면제하거나, 위의 [이미지 기반](#이미지-기반-예외) 예외와 [값 기반](#값-기반-예외) 예외처럼 `allowedImages`와 `allowedValues`를 정책 평가에 제공한다. 추적되는 보안 티켓이나 더 엄격한 네트워크 설정처럼 다른 안전장치가 갖춰진 경우에만 예외를 허용해야 한다면, 그 안전장치를 `spec.validations` 아래에 나열한다. 이 <strong>보상 통제(compensating controls)</strong>는 `ValidatingPolicy` 검증과 같은 스키마(`expression`, `message`, `messageExpression`)를 쓰는 CEL 검증이다. 예외가 허용되려면 매칭된 리소스가 이 검증을 모두 충족해야 한다.
 
 :::note[참고]
 보상 통제는 `ValidatingPolicy` 또는 `NamespacedValidatingPolicy`를 참조하는 예외에서만 평가된다. 다른 정책 kind에서는 이 필드가 무시되며, 예외를 생성하거나 업데이트할 때 Kyverno가 경고를 반환한다.

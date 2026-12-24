@@ -90,8 +90,8 @@ Kyverno 규칙에 일치하는 API 요청, 작업, 활동이 있으면 Kyverno �
 |  DELETE   | Deployment |               replicas=2               |          10          |
 |  CREATE   |    Job     |  restartPolicy=Never, backoffLimit=4   |          3           |
 |  DELETE   |    Job     |                                        |          4           |
-|  CREATE   |  CronJob   |       schedule="_/1 _ \* \* \*"        | 4 (3 per invocation) |
-|  DELETE   |  CronJob   | schedule="_/1 _ \* \* \*", 2 completed |          9           |
+|  CREATE   |  CronJob   |       schedule="\*/1 \* \* \* \*"        | 4 (3 per invocation) |
+|  DELETE   |  CronJob   | schedule="\*/1 \* \* \* \*", 2 completed |          9           |
 |  CREATE   | ConfigMap  |                                        |          1           |
 |   EDIT    | ConfigMap  |                                        |          1           |
 |  DELETE   | ConfigMap  |                                        |          1           |

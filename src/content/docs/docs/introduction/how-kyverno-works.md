@@ -18,10 +18,10 @@ Kyverno 정책은 리소스 종류, 이름, 레이블 셀렉터 등 다양한 �
 
 아래 다이어그램은 Kyverno의 상위 수준 논리 아키텍처이다.
 
-![Kyverno Architecture](./assets/kyverno-architecture.png)
+![Kyverno 아키텍처](./assets/kyverno-architecture.png)
 <br/><br/>
 
-**Webhook**은 쿠버네티스 API 서버가 보내는 AdmissionReview 요청을 받아 **Engine**에 넘겨 처리하는 서버이다. **Webhook Controller**가 설치된 정책을 감시하면서 웹훅을 수정해, 그 정책에 일치하는 리소스만 요청하도록 웹훅을 동적으로 구성한다. **Cert Renewer**는 웹훅에 필요하며 쿠버네티스 시크릿(Secret)으로 저장된 인증서를 감시하고 갱신한다. **Background Controller**는 중간 리소스인 UpdateRequest를 조정(reconcile)해 모든 generate 및 mutate-existing 정책을 처리한다. **Report Controllers**는 중간 리소스인 Admission Report와 Background Scan Report로 정책 리포트를 생성하고 조정한다.
+<strong>웹훅(Webhook)</strong>은 쿠버네티스 API 서버가 보내는 AdmissionReview 요청을 받아 <strong>엔진(Engine)</strong>에 넘겨 처리하는 서버이다. <strong>웹훅 컨트롤러(Webhook Controller)</strong>가 설치된 정책을 감시하면서 웹훅을 수정해, 그 정책에 일치하는 리소스만 요청하도록 웹훅을 동적으로 구성한다. <strong>인증서 갱신기(Cert Renewer)</strong>는 웹훅에 필요하며 쿠버네티스 시크릿(Secret)으로 저장된 인증서를 감시하고 갱신한다. <strong>백그라운드 컨트롤러(Background Controller)</strong>는 중간 리소스인 UpdateRequest를 조정(reconcile)해 모든 generate 및 mutate-existing 정책을 처리한다. <strong>리포트 컨트롤러(Report Controllers)</strong>는 중간 리소스인 Admission Report와 Background Scan Report로 정책 리포트를 생성하고 조정한다.
 
 Kyverno는 고가용성도 지원한다. 고가용성 Kyverno 설치란 설치하기로 선택한 컨트롤러를 여러 레플리카로 실행하도록 구성한 설치를 말한다. 컨트롤러에 따라서는 추가 레플리카가 Kyverno의 확장성을 높이는 역할도 한다. Kyverno 컨트롤러별 구성 요소와 가용성 처리 방식은 [고가용성 페이지](/docs/guides/high-availability)를 참고한다.
 

@@ -34,7 +34,7 @@ sidebar:
 
 ### 사용자 정의 리소스(CR)에 RBAC 권한 부여
 
-CRD가 제공하는 **사용자 정의 리소스(CR)**를 캐시하려면(예: 사용자 정의 API 그룹의 리소스), JSON 패치로 Kyverno의 기존 클러스터롤(ClusterRole)에 규칙을 추가한다.
+CRD가 제공하는 <strong>사용자 정의 리소스(CR)</strong>를 캐시하려면(예: 사용자 정의 API 그룹의 리소스), JSON 패치로 Kyverno의 기존 클러스터롤(ClusterRole)에 규칙을 추가한다.
 
 ```bash
   # Linux/macOS
